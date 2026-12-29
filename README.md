@@ -7,7 +7,7 @@ Counts, scripts, and log behind the paper. Everything here is derived from predi
 | `misreg_scores.py` | Scores your own detector with both label positions (NumPy only) |
 | `check_paper.py` | Recomputes every number printed in the paper |
 | `paper/body.tex` | The text that the numbers are compared with |
-| `SUPPLEMENT.md`, `supplement.py` | Numbers and statements that the text no longer prints, and the script that recomputes them |
+| `SUPPLEMENT.md`, `supplement.py` | Numbers that the text no longer prints, and the script that recomputes them |
 | `checkpoints.tsv` | Source, SHA-256, and clean score of the 72 detectors |
 | `data/` | Counts per image or tile, and a few stored summaries |
 | `figs/` | Plotted values and the script that draws the figures |
@@ -42,7 +42,7 @@ Python 3.10 or later with NumPy. It takes about ten seconds and needs no GPU and
 
 Values quoted from other papers are compared with the quoted figures, not recomputed; the output marks them as `external`. Some source notes in the output name files that are not part of this package (the text of cited papers and the original log).
 
-Numbers and statements that earlier versions of the text printed and the current one does not are on one page, `SUPPLEMENT.md`, with a check of their own:
+Numbers that earlier versions of the text printed and the current one does not are on one page, `SUPPLEMENT.md`, with a check of their own:
 
 ```bash
 python -B supplement.py
@@ -73,7 +73,7 @@ This also needs Matplotlib. It writes Fig. 2 to `kitfig/`. Fig. 1 shows crops of
 | Table III (tile test) | `data/frame_audit/q8/` | Estimated and true shares per detector, scored on the central 208 × 208 pixels of each tile, where both label positions are defined; DSIFN is not included. Table I uses the 224 × 224 window, so one CLCD detector is just below the three-point threshold there |
 | Table III, newer detectors | `data/frame_audit/q45_recent/`, `data/frame_audit/q53_recent2/` | Estimates sealed before the labels were read, and the true values |
 | Table III, MineNetCD and SpaceNet 7 | `data/frame_audit/gpu/observed/g1/`, `data/frame_audit/q44_scene/` | The two blind tests that failed their preset criteria |
-| Section III-B, outlines; `SUPPLEMENT.md`, objects on SYSU-CD | `data/frame_audit/q64_outline/regions.npz`, `follow_sysu.npz` | Edge strength along the outline of every labeled region in both images; how far the outputs of seven SYSU-CD detectors followed each region under three shifts |
+| Section III-B, outlines | `data/frame_audit/q64_outline/regions.npz`, `follow_sysu.npz` | Edge strength along the outline of every labeled region in both images; how far the outputs of seven SYSU-CD detectors followed each region under three shifts |
 | Section III-B, retrained detectors | `data/analysis_20261211/j2/summary_all.txt` | BIT and A2Net retrained on LEVIR-CD, three seeds each, with random shifts in half the pairs (A7 in the log) |
 | Section III-B, real offsets on S2Looking | `data/pilot_20261208/s2looking_full.json`, `data/frame_audit/gpu/observed/g2/counts/counts.npz`, `data/frame_audit/q11/result/frozen/counts.npz` | Alignment of the label outlines and estimated offset for 1,000 test pairs; counts per pair for two ChangeStar checkpoints and BAN with the label in nine positions |
 | Section III-D, regions deleted or added at random | `data/frame_audit/q56_blind/out/published.tsv`, `cargo_region.tsv`, `false_alarm_split.tsv` | Regions deleted from or added to the clean maps of the UCD detectors: damage planted and damage shown by the fixed label |
@@ -235,7 +235,7 @@ For these values the package holds a stored table, not the counts per image behi
 
 ## Results that the paper no longer prints
 
-The numbers and statements that left the text on 28 and 29 December 2026 are in `SUPPLEMENT.md`, each with a check. The list below is older (25 December 2026); where an item also appears on that page, the page is the checked version. The first two speak, at least in part, against our own conclusions:
+The numbers moved out of the text on 28 December 2026 are in `SUPPLEMENT.md`, each with a check. The list below is older (25 December 2026); where an item also appears on that page, the page is the checked version. The first two speak, at least in part, against our own conclusions:
 
 - **One random peer does as well as the vote.** In the warp test, the estimate from a single peer drawn at random has a mean absolute error of 0.03, as the vote does. The vote mainly protects against a bad peer.
 - **Ordering detectors by damage.** In the warp test, the vote's estimate of the damage, *J*(*C*, *Z*) − *J*(*P*, *TZ*), misorders 0.8% of the LEVIR-CD pairs that are at least one point of damage apart, and the fixed-label loss 42%. On the other datasets, the vote does worse than the loss (9% against 4%).
