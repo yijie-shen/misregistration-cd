@@ -1,0 +1,32 @@
+{
+ "source": "CARGO, values quoted in our Introduction, Section III-A, and the note of Table II",
+ "levir": [
+  89.8,
+  46.8
+ ],
+ "dsifn": [
+  60.0,
+  64.1
+ ],
+ "about": [
+  "all",
+  [
+   85.4,
+   85.05
+  ]
+ ],
+ "earlier": 85.4,
+ "mapped": 85.05,
+ "back": 0.8900255754475702,
+ "detectors": 6.0,
+ "datasets": 3,
+ "warp": [
+  25.0,
+  0.8,
+  1.25
+ ],
+ "control": [
+  58.4,
+  64.9
+ ]
+}

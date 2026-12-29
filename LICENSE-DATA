@@ -1,0 +1,28 @@
+Counts, log, and documents of
+"What Do Misregistration Benchmarks for Change Detection Measure?"
+
+Copyright (c) 2026 Yijie Shen, Yusong Yang, Junxuan Zhou, Boxi Qiao, and Wentao Fan
+
+These files are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  data/             counts per image or tile, and stored summaries
+  figs/data/        plotted values
+  checkpoints.tsv   source, SHA-256, and clean score of the detectors
+  README.md, LOG.md, SUPPLEMENT.md
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+SPDX-License-Identifier: CC-BY-4.0
+
+In short, and without replacing the license text: you may share and adapt
+these files for any purpose if you give credit. Name the authors and the
+title above, link to the license, and say whether you changed anything.
+
+Not covered by this license:
+
+  - the code, that is, every .py file (MIT License, see LICENSE);
+  - paper/body.tex, the text of the paper, included only for the check.
+
+Numbers quoted from other papers are those papers' results. The datasets,
+the published weights, and the code of the detectors are not part of this
+package and keep their own terms.

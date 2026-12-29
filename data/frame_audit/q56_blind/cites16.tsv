@@ -1,0 +1,17 @@
+key	image_warped	label	read_in
+nrcd	later	fixed	Section II-A; released script
+cargo	later	fixed	Sections 4.1.3, 4.6, and 4.7 (one further series warps the earlier image)
+cad	later	fixed	released code, coreg_aug on the later image only; Fig. 8
+pinf	later	fixed	Section 3.8.1; Table 8
+aernet	later	fixed	Section 5.2
+goudemant	later	fixed	Sections 4.2 and 4.4.1
+seed	later	unsaid	Section 5.4; Table 16
+changejepa	later	fixed	Table 4
+dpp	later	fixed	Section 3.10
+matchcd	later	unsaid	Sections III-C2, IV-A2, and IV-D2
+unreg	later	moved	Section 3.2; Fig. 3
+changerd	earlier	fixed	released code warps A only; B and the label are only cropped
+diffregcd	earlier	fixed	Figs. 2 and 3; README; CARGO, Section 4.7
+chessmamba	earlier	unsaid	paragraph on robustness to shifts
+zhao	either	fixed	Fig. 2: the later image in one scene, the earlier image in the other
+morphing	unsaid	unsaid	captions of Figs. 1 and 6 disagree

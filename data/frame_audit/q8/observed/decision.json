@@ -1,0 +1,28 @@
+{
+ "note": "Exploratory gate only for peers post all. Other summaries are descriptive.",
+ "primary": {
+  "N": 67,
+  "accuracy": 0.8333333333333334,
+  "all_covered": true,
+  "answers": 47,
+  "common": 47,
+  "cov_err": 0.06326917200606516,
+  "cov_n": 46,
+  "cov_vs_iou": 0.07920963639536295,
+  "coverage": 1.0,
+  "eligible_datasets": 6,
+  "false_accept": 6,
+  "joint_mae": 0.05251498626582083,
+  "mae": 0.05251498626582083,
+  "method": "peers",
+  "null_mae": 0.34336411897922475,
+  "own_mae": 0.27273283884749727,
+  "passed": true,
+  "refused": 14,
+  "side": "post",
+  "subset": "all",
+  "targets": 47,
+  "three_plus": 4
+ },
+ "seal": "8a6374e62cc7aca612229768902eb62265441db205a3ff0180d7d1cb1f7c122d"
+}

@@ -1,0 +1,674 @@
+[
+ {
+  "counts": [
+   88604672,
+   3542116,
+   3559463,
+   4559814,
+   4562773,
+   2734882,
+   2539742,
+   2748698
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "A2Net",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   3542116,
+   3546920,
+   4559814,
+   4562773,
+   2734882,
+   2732113,
+   2533137
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "A2Net",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4445125,
+   4490175,
+   4559814,
+   4562773,
+   4030478,
+   3142317,
+   4024513
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "BIT",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4445125,
+   4492634,
+   4559814,
+   4562773,
+   4030478,
+   4023915,
+   3138912
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "BIT",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4314665,
+   4742872,
+   4559814,
+   4562773,
+   3697798,
+   2907627,
+   3702104
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "ChangeFormer",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4314665,
+   4743671,
+   4559814,
+   4562773,
+   3697798,
+   3714855,
+   2912261
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "ChangeFormer",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4344166,
+   4520803,
+   4559814,
+   4562773,
+   3794940,
+   3011977,
+   3786389
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "DMINet",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4344166,
+   4552230,
+   4559814,
+   4562773,
+   3794940,
+   3800576,
+   3014780
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "DMINet",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   3868258,
+   3908623,
+   4559814,
+   4562773,
+   3453453,
+   2710710,
+   3457712
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "ICIFNet",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   3868258,
+   3903510,
+   4559814,
+   4562773,
+   3453453,
+   3450653,
+   2690617
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "ICIFNet",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4309891,
+   4729572,
+   4559814,
+   4562773,
+   3593371,
+   2891240,
+   3581960
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "RDPNet",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4309891,
+   4749378,
+   4559814,
+   4562773,
+   3593371,
+   3596713,
+   2883394
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "RDPNet",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   3570507,
+   3713334,
+   4559814,
+   4562773,
+   3238825,
+   2589095,
+   3262809
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "SiamUDiff",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   3570507,
+   3712572,
+   4559814,
+   4562773,
+   3238825,
+   3273327,
+   2580399
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "SiamUDiff",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4436327,
+   4462509,
+   4559814,
+   4562773,
+   4144524,
+   3171900,
+   4144472
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "cf:levir",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4436327,
+   4469130,
+   4559814,
+   4562773,
+   4144524,
+   4139631,
+   3169129
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "cf:levir",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4417363,
+   4444556,
+   4559814,
+   4562773,
+   4092197,
+   3153144,
+   4085583
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:bit_r18_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4417363,
+   4453242,
+   4559814,
+   4562773,
+   4092197,
+   4085265,
+   3153943
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:bit_r18_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4431199,
+   4446374,
+   4559814,
+   4562773,
+   4145790,
+   3166211,
+   4141596
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:cgnet_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4431199,
+   4461447,
+   4559814,
+   4562773,
+   4145790,
+   4145024,
+   3168531
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:cgnet_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4405655,
+   4418255,
+   4559814,
+   4562773,
+   4084203,
+   3154718,
+   4080194
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:changeformer_mit-b0_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4405655,
+   4424469,
+   4559814,
+   4562773,
+   4084203,
+   4078376,
+   3153728
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:changeformer_mit-b0_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4410845,
+   4426991,
+   4559814,
+   4562773,
+   4104529,
+   3157973,
+   4101479
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:changeformer_mit-b1_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4410845,
+   4426840,
+   4559814,
+   4562773,
+   4104529,
+   4100141,
+   3156179
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:changeformer_mit-b1_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4746538,
+   5225205,
+   4559814,
+   4562773,
+   3738425,
+   2972206,
+   3757872
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_ef_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4746538,
+   5260082,
+   4559814,
+   4562773,
+   3738425,
+   3755562,
+   2967889
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_ef_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4443016,
+   4587644,
+   4559814,
+   4562773,
+   3852336,
+   3027520,
+   3863747
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_siam_conc_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4443016,
+   4605946,
+   4559814,
+   4562773,
+   3852336,
+   3868144,
+   3028034
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_siam_conc_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4048554,
+   4160403,
+   4559814,
+   4562773,
+   3639991,
+   2873224,
+   3669256
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_siam_diff_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4048554,
+   4202596,
+   4559814,
+   4562773,
+   3639991,
+   3677656,
+   2874959
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:fc_siam_diff_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4415021,
+   4453811,
+   4559814,
+   4562773,
+   4069404,
+   3140998,
+   4070794
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:hanet_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4415021,
+   4470218,
+   4559814,
+   4562773,
+   4069404,
+   4073223,
+   3142073
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:hanet_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4680685,
+   4718862,
+   4559814,
+   4562773,
+   4212724,
+   3264681,
+   4206938
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:ifn_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4680685,
+   4744798,
+   4559814,
+   4562773,
+   4212724,
+   4214843,
+   3270501
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:ifn_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4578169,
+   4653706,
+   4559814,
+   4562773,
+   4154928,
+   3212781,
+   4152930
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:lightcdnet_b_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4578169,
+   4666314,
+   4559814,
+   4562773,
+   4154928,
+   4154160,
+   3208565
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:lightcdnet_b_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4517406,
+   4569495,
+   4559814,
+   4562773,
+   4143731,
+   3185981,
+   4140566
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:lightcdnet_l_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4517406,
+   4588875,
+   4559814,
+   4562773,
+   4143731,
+   4143341,
+   3184991
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:lightcdnet_l_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4428563,
+   4469117,
+   4559814,
+   4562773,
+   4110214,
+   3146020,
+   4103817
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:snunet_c16_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4428563,
+   4473374,
+   4559814,
+   4562773,
+   4110214,
+   4109214,
+   3149765
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:snunet_c16_256x256_40k_levircd",
+  "side": "pre"
+ },
+ {
+  "counts": [
+   88604672,
+   4980665,
+   5106470,
+   4559814,
+   4562773,
+   4169730,
+   3358997,
+   4159081
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:stanet_pam_256x256_40k_levircd",
+  "side": "post"
+ },
+ {
+  "counts": [
+   88604672,
+   4980665,
+   5122763,
+   4559814,
+   4562773,
+   4169730,
+   4155760,
+   3355513
+  ],
+  "dataset": "levir",
+  "method": "truth",
+  "model": "oc:stanet_pam_256x256_40k_levircd",
+  "side": "pre"
+ }
+]
