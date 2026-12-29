@@ -29,7 +29,7 @@ claim('rank-others', f'Each swap involves one of {W} detectors; at the largest s
 claim('rank-elsewhere', f'none of {N} pairs swapped \\| At {N} pixels, {N} of {N} comparable pairs swapped on the other {W} datasets together',
       lambda: (lambda a, b: [('n', b[1]), ('def', 16), ('n', a[0]), ('n', a[1]), ('n', len(SIX) - 1), *holds(b[0] == 0 and bare('egy') == bare('gvlm') == 0 and b[1] == sum(bare(d) for d in ('clcd', 'jl1', 'sysu')))])(others16(), others8()), e0)
 claim('rank-alike', f'ordered all comparable pairs alike \\| {N} pairs are at least one point apart in both', lambda: [('n', reversals()[2][1]), *holds(reversals()[2][0] == 0)], e0)
-claim('rank-score', f'left the order almost unchanged \\| {N} of {N} pairs swapped', lambda: [*after_shift()[:2], *holds(after_shift()[2] > .8)], e0)
+claim('rank-score', f'was almost the same for either image \\| {N} of {N} pairs swapped', lambda: [*after_shift()[:2], *holds(after_shift()[2] > .8)], e0)
 
 # ---------------------------------------------------------------- rotation
 SRC = 'q65_coreg/counts, raw; ' + mn + '; q53_recent2, raw; ' + q17

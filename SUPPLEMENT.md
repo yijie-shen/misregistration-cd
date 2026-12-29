@@ -17,7 +17,7 @@ recomputes every number on this page from the stored counts, with the functions 
 | Each swap involves one of six detectors; at the largest shift, the others swap among themselves too | Among the other 15 detectors, 3 pairs are at least one point apart in both losses; at 16 pixels, 24 of 75 swapped | `rank-others` |
 | The reordering is specific to LEVIR-CD and LEVIR-CD+: on CLCD, JL1-CD, and SYSU-CD, none of 89 pairs swapped | At 16 pixels, 1 of 162 comparable pairs swapped on the other five datasets together | `rank-elsewhere` |
 | The earlier-image loss and D ordered all comparable pairs alike | 93 pairs are at least one point apart in both | `rank-alike` |
-| By score after the shift, the choice of image left the order almost unchanged | 2 of 143 pairs swapped | `rank-score` |
+| The order by score after the shift was almost the same for either image | 2 of 143 pairs swapped | `rank-score` |
 
 ## Rotation (Section III-D)
 
