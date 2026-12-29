@@ -15,8 +15,6 @@ Counts, scripts, and log behind the paper. Everything here is derived from predi
 | `LICENSE`, `LICENSE-DATA` | MIT License for the code; CC BY 4.0 for the counts, the log, and the documents |
 | `LOG.md` | Predictions and blind tests with dates and outcomes, including those that failed |
 
-Note, 29 December 2026: `paper/body.tex` is not in this repository yet, because the text of the paper is still being edited. `check_paper.py` needs it; `misreg_scores.py`, `supplement.py`, and `figs/make_figures.py` run without it.
-
 ## Score your own detector
 
 For every test pair you need the output for the registered pair, the output after the later image was shifted or warped, the label, and the warp:

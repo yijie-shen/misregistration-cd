@@ -1,0 +1,198 @@
+\maketitle
+\begin{abstract}
+Misregistration tests for change detection typically warp one image but keep the label fixed, so an intact but displaced output loses points. We define the \emph{recovered share}, the fraction of this loss recovered when the label moves with the image. We shift each image in turn by eight pixels for 67 released detectors on six datasets. On three, the loss is mainly displacement and depends on which image moves: on LEVIR-CD, the median loss is 27.2 intersection-over-union points for the later image and 1.0 for the earlier, and about three in four comparable detector pairs change order. On the other three, losses are small, and no pair changes order. Under random rotation, the fixed label hides most new errors. Without test labels, a vote of other detectors estimates the share with a mean absolute error of 0.03 to 0.05. The vote needs a known warp, images like those in training, and a loss of at least three points. Tests with synthetic warps should therefore report scores for both label positions.
+\end{abstract}
+\begin{IEEEkeywords}
+Change detection, misregistration, robustness
+\end{IEEEkeywords}
+
+\section{Introduction}
+Suppose a robustness test shifts the later image by eight pixels and scores the output against the unmoved (\emph{fixed}) label. A BIT~\cite{bit} detector trained on LEVIR-CD~\cite{levir} drops from 80.0 to 52.4 intersection-over-union (IoU) points (Fig.~\ref{fig:example}(a)). If the earlier image shifts instead, it keeps 78.8. The gap is mostly position: outputs follow the image with the new building, and moving the \emph{clean map}, the output for the unshifted pair, by eight pixels already costs 27 points. Detectors are nevertheless compared by such losses~\cite{nrcd,pinf,dpp}. A fixed label can also hide new errors. When EGY-BCD's~\cite{egy} later images are randomly rotated as in NRCD~\cite{nrcd}, BIT loses 49 points and BTC-B~\cite{btc} 55, so BIT looks more robust. Once the label rotates too, \mbox{BTC-B} loses 7 points and BIT 25 (Fig.~\ref{fig:example}(d)), mostly because BIT fails on rotated input (Section~\ref{sec:bound}).
+
+\begin{figure}[t]
+\centering
+\chainpicture
+\caption{Output (dark blue fill) and label (white-edged orange outline) behind each score, later image shifted by eight pixels or rotated. Examples chosen to show the effect; tile in (b), (c): scores nearest the test set's. Numbers: IoU or points lost, whole test set.}
+\label{fig:example}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{kitfig/arms.pdf}
+\caption{(a)~Tile test, eight pixels, label fixed: 67 detectors, later (filled) or earlier image shifted (open). Filled markers lie within 2.6 points of the diagonal on LEVIR-CD, EGY-BCD, and GVLM (median 0.4; 1.0 with the window's clean score as baseline, as the shifted map is cut from the whole tile's output), 8.1 elsewhere. (b)~Warp test, random rotation, means. Black and hollow: the damage. SYSU-CD's shown damage ($-1.0$) is drawn as zero. (c)~The 21 LEVIR-CD detectors; all 66 swapped pairs, of 89 at least one point apart in both, include one of the six at right. RDP-Net:~\cite{rdp}.}
+\label{fig:arms}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Median Clean IoU and IoU Loss (Points), by What the Test Moves}
+\label{tab:arms}
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrcr@{ }lr@{ }lr@{ }lcr@{ }rcccccc@{}}
+\toprule
+& & & & & & \multicolumn{8}{c}{Shift by 8 pixels (tile test)} & \multicolumn{5}{c}{Random rotation (warp test)}\\
+\cmidrule(lr){7-14}\cmidrule(l){15-19}
+Dataset & $n$ & $J_8$ & Sharper & \multicolumn{2}{c}{Clean IoU (range)} & \multicolumn{2}{c}{Later image} & \multicolumn{2}{c}{Earlier image} & $D$ & \multicolumn{2}{c}{Share $s$} & Overlap & $r$ & Later & Earlier & $D$ & Aligned\\
+\midrule
+LEVIR-CD & 21 & 56 & 82--94 & 80.0 & (50--85) & 27.2 & [25.3, 28.9] & 1.0 & [0.7, 1.3] & 0.9 & 0.97 & (21) & 95/56 & 0.08 & 73.6 & 25.7 & 30.9 & \phantom{0}3.6\\
+EGY-BCD & 7 & 72 & 90--100 & 53.2 & (47--65) & 6.2 & [5.3, 7.1] & 0.4 & [0.1, 0.5] & 0.1 & 1.00 & (6) & 74/62 & 0.32 & 42.5 & \phantom{0}7.5 & 26.6 & 23.8\\
+GVLM & 7 & 83 & 97--99 & 76.6 & (68--78) & 5.7 & [5.0, 6.5] & 0.2 & [0.1, 0.4] & 0.2 & 0.95 & (6) & 91/80 & 0.56 & 36.7 & \phantom{0}4.8 & \phantom{0}8.1 & \phantom{0}4.5\\
+\midrule
+CLCD & 7 & 80 & 64--83 & 38.0 & (24--49) & 1.6 & [0.9, 2.5] & 0.7 & [0.3, 1.3] & 0.5 & -- & (0) & 75/70 & 0.49 & 21.6 & 14.9 & 18.1 & \phantom{0}5.4\\
+JL1-CD & 17 & 86 & -- & 56.9 & (42--66) & 3.3 & [2.9, 3.7] & 2.1 & [1.8, 2.6] & 2.2 & 0.21 & (11) & 83/81 & 0.42 & 43.3 & 40.6 & 40.6 & \phantom{0}1.3\\
+SYSU-CD & 8 & 90 & 53--64 & 59.5 & (43--70) & 1.6 & [1.5, 1.8] & 1.1 & [1.0, 1.3] & 1.2 & 0.08 & (2) & 74/75 & 0.58 & 25.1 & 21.8 & 22.9 & 12.6\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+Losses: fixed label; $D$: label moved with the later image. $n$: detectors (LEVIR-CD, rotation: 23, aligned: 22). $J_8$: IoU of a perfect map shifted by eight pixels. Sharper: changed area (\%) with sharper outlines in the later image (three measures). Clean IoU: tile test. Brackets: 95\% intervals. $s$: median recovered share where the loss is at least three points (number of detectors). Overlap: median IoU of the outputs with their own clean map, shifted with the later image/unshifted (central 208 pixels). $r$: retained fraction under rotation. Aligned: both images and the label rotate. Warping $C$ and~$Y$ together changes $J(C,Y)$ by a median of at most 0.3 points (perspective: 2.2). Changes: buildings (LEVIR-CD, EGY-BCD), landslides (GVLM), cropland (CLCD), various (JL1-CD, SYSU-CD).
+\end{minipage}
+\end{table*}
+
+Registration errors degrade change detection~\cite{dai,townshend,bruzzone,bovolo,sundaresan,kristollari}. Recent remote sensing studies simulate them by warping one image. Of the sixteen cited, by text, figures, or code, eleven mainly warp the later image~\cite{nrcd,cargo,cad,pinf,aernet,goudemant,seed,changejepa,dpp,matchcd,unreg}; the others warp the earlier~\cite{changerd,diffregcd,chessmamba} or either one~\cite{zhao}, or do not say~\cite{morphing}. Eleven keep the label fixed, and only one moves it~\cite{unreg}; four do not say. Related fields already move the label in single-image benchmarks~\cite{kamann,reobench}, street-view code~\cite{robustscd}, and an object-level test~\cite{sachdeva}, and C-3PO~\cite{c3po} asked which view the label should follow. In the closest work, CARGO~\cite{cargo}, the strongest warp cut a detector's F1 on LEVIR-CD from 89.8\% to 46.8\% (later image) or 85.4\% (earlier); mapping outputs back recovered most of the F1 loss.
+
+A fixed-label loss thus mixes displacement with new errors. We separate the two for known synthetic warps of optical images. The fixed label is right if position matters~\cite{nrcd,cargo} or detectors realign the pair~\cite{pinf,cad,changerd,diffregcd}. We contribute:
+
+\textbf{1) A diagnostic measure for robustness evaluation.} The recovered share, the loss fraction that a moved label recovers, equals one if the output moved but kept its score. The rest is \emph{damage}, which a fixed label mostly hides when a displaced clean map keeps a small fraction~$r$ of its score (Fig.~\ref{fig:arms}(b)).
+
+\textbf{2) A test-label-free estimator.} For known warps and losses of at least three points, a vote of other detectors trained on the same dataset estimates the share with a mean absolute error (MAE) of 0.03 to 0.05.
+
+\textbf{3) A systematic empirical investigation of evaluation protocols and estimation reliability.} On three of six datasets, the loss depends mainly on which image moves (Table~\ref{tab:arms}). On LEVIR-CD, this choice swaps the loss order of 66 of 89 comparable pairs, each with one of six weaker detectors, which the later-image loss favors. We found no earlier report of this.
+
+\section{Measures and Test Setup}
+\subsection{Fixed Label and Moved Label}
+Let $A$ and $B$ be the earlier and later images, $Y$ the binary change label, and $T$ a known warp. A detector $f$ gives the clean map $C=f(A,B)$ and, when the later image moves, the output $P=f(A,TB)$. Scores are foreground IoU $J$, with intersections and unions pooled over the valid pixels of all test images, and are quoted in points ($100J$). We report the loss, move the label, and compare:
+\begin{align}
+ L&=J(C,Y)-J(P,Y), &&\text{the reported loss;}\label{eq:loss}\\
+ D&=J(C,Y)-J(P,TY), &&\text{the \emph{damage}, label moved;}\label{eq:damage}\\
+ s&=1-D/L,\quad L\geq\thr, &&\text{the recovered share.}\label{eq:share}
+\end{align}
+The threshold $\thr=0.03$ (three points), set before any vote, avoids tiny denominators. The moved label $TY$ is correct for changes seen in the moved image, such as new buildings; no single position fits a pair with both new and demolished ones.
+
+\subsection{Displacement, Shown Damage, and Hidden Damage}
+An output that simply followed the moved image would be the \emph{displaced clean map} $TC$, an intact map that loses points against a fixed label. Some map and forecast scores isolate such location errors~\cite{carmel,pontius,hernandi,ebert,wernli} or tolerate them within a radius~\cite{mnih,unreg}. The fixed-label loss splits into
+\begin{equation}
+ L=\underbrace{J(C,Y)-J(TC,Y)}_{\text{displacement}}+\underbrace{J(TC,Y)-J(P,Y)}_{\text{shown damage}}.\label{eq:split}
+\end{equation}
+The \emph{hidden damage} is $D$ minus the shown part. Outputs that stay put or fail on warped input raise~$D$. An output with $D\approx0$ is \emph{intact} in score, though pixels may differ.
+
+The \emph{retained fraction} $r=J(TC,Y)/J(C,Y)$ needs only clean maps and labels and tells roughly how much damage a fixed label can show. Displacement costs $(1-r)J(C,Y)$, so for small~$r$, a detector with a higher clean IoU has more to lose. Most damage is then hidden: under an area-preserving warp, at most the fraction~$r$ of it shows when pixels are lost or gained evenly over the image. Hidden damage also lowers the share: for small~$r$, read $r$ and~$D$.
+
+\subsection{Detectors, Datasets, and Warps}
+\label{sec:setup}
+We test 72 released checkpoints (detectors) on their test sets: seven models of the UCD framework~\cite{ucd,a2net,bit,cf,dminet,icif,rdp,fc} on each of LEVIR-CD, EGY-BCD, SYSU-CD~\cite{sysu}, CLCD~\cite{clcd}, and GVLM~\cite{gvlm}; 13 Open-CD~\cite{opencd} models on LEVIR-CD; 17 JL1-CD~\cite{jl1} models; and seven official checkpoints~\cite{cfnet,elgc,diffregcd,ddpmcd,cf} on LEVIR-CD, SYSU-CD, and DSIFN~\cite{dsifn}. The UCD models are within 0.4 points of their published IoU, but four Open-CD models are 5 to 9 points off.
+
+\emph{Tile test} (Table~\ref{tab:arms}: 67 of the 72; five take other inputs or data). Each detector sees, and is scored on, the central 224-pixel window of every 256-pixel tile. The window of the moved image is offset by 4, 8, or 16 pixels left, right, up, or down at random (the same for all detectors), exposing no border; eight is the registration limit stated for S2Looking~\cite{s2looking}. Zero-filled borders instead raised the median damage on EGY-BCD from 0.1 to 11.8 points.
+
+\emph{Warp test}. Whole images are shifted by 4 to 32 pixels (noninteger) in random directions, or warped by the random rotation ($\pm180^\circ$), perspective, or optical distortion of NRCD's released script~\cite{nrcd}, applied to every pair, then cut into 256-pixel tiles. Exposed borders are zero-filled (distortion: reflected) and not scored. The tile test's 21 LEVIR-CD detectors also faced the warps of three other published tests (Table~\ref{tab:rank}).
+
+\emph{Statistics}. \emph{Predicted} outcomes were noted before each run, and \emph{blind} estimates fixed before the tested detectors were scored; all else is post hoc. Unless noted, we bootstrap test images for intervals (CLCD, GVLM, SYSU-CD: tiles; EGY-BCD: tile clusters). Code, counts, and log: \url{https://github.com/yijie-shen/misregistration-cd}.
+
+\section{What the Fixed-Label Loss Measures}
+\subsection{On Three Datasets, It Matters Which Image Moves}
+\label{sec:arms}
+On LEVIR-CD, EGY-BCD, and GVLM, all 35 detectors lost more from shifting the later image by eight pixels than the earlier (Table~\ref{tab:arms}). Misregistration itself cost little: when the earlier image moved, or the later one with its label, the pair was equally misregistered, yet no detector lost more than 5.3 points. On the other three datasets, the median loss was at most 3.3 points for either image. On the first three, losses are therefore comparable only between tests that move the same image.
+
+On LEVIR-CD, the losses published for CARGO and PINF-RCAF~\cite{pinf}, converted from F1, are within five points of our medians (Table~\ref{tab:rank}). For PINF-RCAF's shift, the DPP-Mamba study~\cite{dpp} reports less than half our loss.
+
+\subsection{On These Three, Displacement Explains the Loss}
+\label{sec:split}
+Shifting only the clean map gave the later-image loss of these 35 detectors with a median error of 0.4 points (Fig.~\ref{fig:arms}(a)). The outputs themselves moved: on LEVIR-CD, their median IoU with their own shifted clean map was 95 when the later image shifted, against 56 with the unshifted one (Table~\ref{tab:arms}), and the reverse when the earlier did. In the warp test, moving the label recovered at least 73\% of this loss for all LEVIR-CD detectors but DiffRegCD~\cite{diffregcd} with registration off (40\%). On the other three, the shifted map lost little, as changed regions are larger (higher $J_8$) or clean maps worse. On the first three, the later-image loss thus mainly measures position.
+
+\emph{Outputs follow the image that shows the object}~\cite{c3po,cargo}. On LEVIR-CD, EGY-BCD, and GVLM, most of the changed area has sharper outlines in the later image; on SYSU-CD, over half (Table~\ref{tab:arms}). On SYSU-CD, objects sharper in the later image moved with it more often than the others for every detector and shift (at least 60\% against under 50\% of the objects that clearly moved or stayed). The preference weakened but survived retraining with random shifts and fixed labels: on LEVIR-CD, 69\% (BIT) and 56\% (A2Net~\cite{a2net}) of the output that fits only one label position still fit the moved one (predicted: at most 30\%).
+
+\emph{S2Looking's real labels mostly follow the object already}: they outline buildings in the image that shows them. Accordingly, on 573 pairs with estimated offsets of one to eight pixels, aligning the label to either image cost three detectors 0.7 to 2.8 points, about as much as equal shifts in wrong directions. There, moving the label did not help: it is for synthetic warps.
+
+\subsection{On LEVIR-CD, the Usual Loss Favors Weaker Detectors}
+\label{sec:rank}
+\begin{table}[t]
+\centering
+\caption{Retained Fraction, Median Loss (Points), and Loss Order on LEVIR-CD}
+\label{tab:rank}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Median loss} & & \multicolumn{2}{c}{Swapped (of pairs)}\\
+\cmidrule(lr){3-5}\cmidrule(l){7-8}
+Test (shifts in pixels) & $r$ & Later & Earlier & $D$ & $\tau$ & vs.\ earlier & vs.\ $D$\\
+\midrule
+Shift by 4 & 0.82 & 12.3 & 0.2 & 0.2 & 0.80 & 79\% (28) & 75\% (36)\\
+Shift by 8 & 0.65 & 27.2 & 1.0 & 0.9 & 0.86 & 74\% (89) & 70\% (91)\\
+Shift by 16 & 0.45 & 47.0 & 7.5 & 7.4 & 0.88 & 51\% (158) & 50\% (155)\\
+By 16, without the six & -- & 48.9 & 6.5 & 6.1 & 0.83 & 32\% (75) & 31\% (72)\\
+\midrule
+By 8, both axes~\cite{pinf,dpp} & 0.56 & 36.3 & 2.8 & 2.7 & 0.88 & 69\% (141) & 71\% (127)\\
+CAD~\cite{cad} & 0.41 & 49.6 & 10.2 & 11.9 & 0.84 & 36\% (161) & 37\% (164)\\
+CARGO~\cite{cargo}, strongest & 0.38 & 52.0 & 11.8 & 11.4 & 0.88 & 29\% (164) & 31\% (160)\\
+NRCD~\cite{nrcd}, distortion & 0.59 & 34.5 & 6.6 & 7.5 & 0.86 & 28\% (141) & 27\% (130)\\
+NRCD, perspective & 0.14 & 69.2 & 20.7 & 26.4 & 0.91 & 10\% (175) & 23\% (167)\\
+NRCD, rotation & 0.08 & 73.6 & 25.7 & 30.2 & 0.98 & 8\% (171) & 49\% (180)\\
+\midrule
+By 8, LEVIR-CD+~\cite{s2looking} & -- & 16.8 & 2.1 & 2.2 & 0.90 & 61\% (98) & 59\% (93)\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.98\columnwidth}\footnotesize
+21 detectors (column~$r$: 23, warp test). Swapped: detector pairs that the later loss orders opposite to the earlier loss or to the damage~$D$; in parentheses: pairs at least one point apart in both losses. $\tau$: Kendall's, later loss against clean IoU (shift by 8: 0.62 with the ratios of loss to clean IoU shuffled). Published losses: CARGO, 51 and 7 (earlier); both axes, 33 to 40~\cite{pinf}, 15 to 17~\cite{dpp}. LEVIR-CD+: 348 image pairs, none in LEVIR-CD.
+\end{minipage}
+\end{table}
+At eight pixels, the usual loss (later image, fixed label) swapped 66 of 89 \emph{comparable} detector pairs, those at least one point apart in both losses, against the earlier-image loss (95\% interval over detectors: 48\% to 97\%; Fig.~\ref{fig:arms}(c)). Each time, it favored the detector with the lower clean IoU, because displacement costs a better map more. The usual loss thus follows the clean IoU, a known confounder~\cite{taori} (Kendall ${\tau=0.86}$), whereas the damage is only weakly related to it (${\tau=-0.27}$). The earlier-image loss and~$D$ ordered all comparable pairs alike. The order by score after the shift was almost the same for either image, as scores mostly repeat the clean order. A small loss can thus mean a weak detector rather than a robust one.
+
+\emph{Published warps reorder detectors too} (Table~\ref{tab:rank}). Under all six, the loss again followed the clean IoU and ordered 23\% to 71\% of the pairs against the damage. Stronger warps, which also raise the earlier-image loss, swapped fewer pairs. The effect recurs on LEVIR-CD+. Over the ten tests, all but one of 501 swaps between images favored the lower clean IoU.
+
+\emph{Six detectors drive the swaps at eight pixels}: each swap involves one of them (clean IoU: 66 to 77), and similar detectors were rarely reordered (1 of the 8 comparable pairs within five clean-IoU points). At the largest shift, the others swap among themselves too (Table~\ref{tab:rank}). Three of the six are among the four Open-CD models off their published IoU; without these four, 34 of 47 pairs still swapped. The reordering is specific to LEVIR-CD and LEVIR-CD+: on CLCD, JL1-CD, and SYSU-CD, none of 89 pairs swapped, and EGY-BCD and GVLM have no comparable pair.
+
+\subsection{How Much Damage Published Tests Can Show}
+\label{sec:bound}
+Under random rotation, a displaced clean map alone would account for at least 78\% of the mean loss on all six datasets, and the fixed label hides at least 58\% of the mean damage (Fig.~\ref{fig:arms}(b)). On LEVIR-CD, 23 detectors that score 27 to 58 points against the rotated label all score 5 to 7 against the fixed one, which thus makes very different detectors look alike.
+
+\emph{Rotated input costs points by itself.} When both images and the label rotate, the pair stays aligned, yet on LEVIR-CD, the UCD detectors lost a median of 31.5 points and the tile test's others 1.8 (all detectors: Table~\ref{tab:arms}). This aligned loss accounts for most of BIT's damage in Fig.~\ref{fig:example}(d), 21.9 of 25 points, but under a third of BTC-B's; subtracting it reverses their order again. With it subtracted from~$D$, the usual loss and the damage order 13\% of the LEVIR-CD pairs differently instead of 49\%. Apart from NRCD's rotation and perspective, it is small in the published tests. It is a control, not a part of~$D$.
+
+\emph{The retained fraction limits what a fixed label can show.} As predicted (95\% of cases), the fraction of the damage shown was at most $r+0.05$ in 281 of 285 cases (one detector, one warp, at least three points of damage). Three other predictions missed: a fraction within 0.10 of~$r$ (it fell up to 0.46 below, because false alarms that hit~$Y$ raise the fixed-label score), at least 30\% of pairs swapped under CARGO's warp (29\%), and a median LEVIR-CD+ loss of at least 20 points (16.8).
+
+\section{Estimating the Share Without Test Labels}
+\label{sec:est}
+\begin{table}[t]
+\centering
+\caption{Error of Four Estimators of the Recovered Share}
+\label{tab:est}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Answered} & \multicolumn{4}{c}{MAE of the share $\downarrow$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Cases & $L\geq\thr\,\uparrow$ & $L<\thr\,\downarrow$ & Const. & Med. & Own & Vote\\
+\midrule
+Warp test, shifts & 242/245 & 8/43 & 0.320 & 0.117 & 0.138 & \textbf{0.031}\\
+Warp test, other warps & 190/191 & 5/25 & 0.317 & 0.099 & 0.105 & \textbf{0.039}\\
+Tile test, 8 pixels & 47/47 & 6/20 & 0.343 & 0.075 & 0.273 & \textbf{0.053}\\
+\midrule
+Nine newer detectors & 52/52 & 2/11 & 0.327 & 0.072 & 0.082 & \textbf{0.014}\\
+Four BTC-B~\cite{btc} & 22/23 & 0/5 & 0.339 & 0.282 & 0.191 & \textbf{0.044}\\
+Five on MineNetCD~\cite{minenet} & 19/21 & 4/14 & 0.459 & 0.026 & 0.040 & \textbf{0.016}\\
+Three on SpaceNet 7~\cite{sn7} & 11/11 & 3/10 & 0.091 & \textbf{0.050} & 0.480 & 0.281\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.98\columnwidth}\footnotesize
+Lower block: blind; its last two rows failed preset limits (MAE 0.10; 15\% of answers false). Answered: cases given an estimate, by true loss $L$; answers at $L<\thr$ are false. MAE: answered cases with $L\geq\thr$, datasets weighted equally. Const.: 0.5. Med.: median true share of the other detectors (needs labels). Own: own clean map as reference. Warp test: with DSIFN; tile test: without, central 208 pixels (both label positions exist).
+\end{minipage}
+\end{table}
+For unlabeled images like those in training, we replace $Y$ in \eqref{eq:loss}--\eqref{eq:share} by~$Z$, the strict-majority vote of the clean maps of other detectors trained on the same dataset (2 to 23 \emph{peers}), and abstain if this loss is below~$\thr$. The vote builds on label-free accuracy estimation~\cite{foody,chen,baek} and consensus labels~\cite{staple,sims}.
+
+For losses of at least three points, the vote's MAE was 0.03 to 0.05 in our two tests and as low in blind estimates for newer detectors~\cite{ban,ttp,changer,mamba,btc} (distortion: 0.10); it was the most accurate of four estimators in six of seven rows (Table~\ref{tab:est}). In the warp test, a random peer was as accurate, but the vote guards against a bad one (0.07 to 0.08). Below three points, the vote should abstain, yet it answered 28 of 128 cases, so it can miss a loss too small to split.
+
+\emph{The vote needs images like those in training.} On six datasets not used in training (e.g.,~\cite{fotbcd}), 20 of 40 answers were false. The vote was worse than a constant guess on unseen SpaceNet~7 regions and on WHU-CD~\cite{whu} with LEVIR-CD detectors (MAE 0.19 against 0.18).
+
+\section{Conclusion: What a Test Should Report}
+A fixed-label test reports one number for two effects: where the output lies and whether it is intact. When the later image shifts by eight pixels, that number is mainly displacement on three of six datasets and, on LEVIR-CD, favors weaker detectors. Under random rotation, the fixed label hides most of the damage on all six datasets. Synthetic-warp tests should
+\begin{enumerate}
+\item report the clean score, the retained fraction~$r$, and the scores for both label positions, which give the share~$s$ and the damage~$D$ without extra runs;
+\item state, as CARGO recommends, the warp, moved image, label position, scored pixels, and border filling;
+\item compare robustness by~$D$, beside the clean IoU, if position is irrelevant, the moved image shows the changes, and no detector realigns the pair;
+\item for strong warps, also report the aligned loss (Table~\ref{tab:arms}).
+\end{enumerate}
+On data like the training set, a peer vote estimates the share without test labels. The next step is real misregistration, where the warp itself must be estimated.
